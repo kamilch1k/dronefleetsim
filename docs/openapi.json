@@ -1,0 +1,27 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DroneFleetSim API",
+    "version": "0.1.0",
+    "description": "Schedules drone missions across a small fleet with battery, payload, deadline, pad, and route-separation constraints."
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "responses": {
+          "200": { "description": "service is healthy" }
+        }
+      }
+    },
+    "/api/simulate": {
+      "post": {
+        "summary": "Run a fleet scheduling simulation",
+        "responses": {
+          "200": { "description": "scenario is fully assigned" },
+          "422": { "description": "one or more missions are rejected or conflict" }
+        }
+      }
+    }
+  }
+}
+
